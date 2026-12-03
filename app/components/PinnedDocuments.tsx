@@ -80,10 +80,11 @@ function PinnedDocuments({
   }, [pins]);
 
   const sensors = useSensors(
+    // A drag starts only once the pointer has moved, so a press that is held
+    // still (a click, however long) is left to the card's link.
     useSensor(PointerSensor, {
       activationConstraint: {
-        delay: 100,
-        tolerance: 5,
+        distance: 5,
       },
     }),
     useSensor(KeyboardSensor, {

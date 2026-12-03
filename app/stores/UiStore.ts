@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // The primary pane's panel is persisted, so closing it must be saved too
+      // or a reload restores the stale panel.
+      this.persist();
     }
   };
 
